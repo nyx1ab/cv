@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arkadiusz Rus</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0c0c0c;
+    --fg: #e0e0e0;
+    --dim: #666;
+    --accent: #4ade80;
+    --border: #333;
+    --card-bg: #111;
+  }
+
+  body {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--fg);
+    background: var(--bg);
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  @media print {
+    body { background: #fff; color: #111; padding: 20px; }
+    :root { --bg: #fff; --fg: #111; --dim: #555; --accent: #16a34a; --border: #ccc; --card-bg: #f9f9f9; }
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 40px 0 30px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+  }
+  .header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .header .surname {
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 12px;
+    color: var(--fg);
+    margin-bottom: 16px;
+  }
+  .header .meta {
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 1px;
+  }
+  .header .meta a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .header .meta a:hover { text-decoration: underline; }
+
+  /* ── Section ── */
+  .section {
+    margin-bottom: 28px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+  .section-header .prompt {
+    color: var(--accent);
+  }
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── About ── */
+  .about p {
+    margin-bottom: 10px;
+    color: var(--fg);
+    max-width: 700px;
+  }
+
+  /* ── Job cards ── */
+  .job {
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .job:hover {
+    border-color: var(--accent);
+  }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .job-title {
+    font-weight: 700;
+    color: var(--fg);
+    font-size: 14px;
+  }
+  .job-company {
+    color: var(--accent);
+  }
+  .job-date {
+    font-size: 12px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .job-desc {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.5;
+  }
+
+  /* ── Projects ── */
+  .project {
+    border-left: 2px solid var(--accent);
+    padding: 12px 0 12px 20px;
+    margin-bottom: 10px;
+  }
+  .project-title {
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  .project-title::before {
+    content: 'drwxr-xr-x  ';
+    color: var(--dim);
+    font-weight: 400;
+    font-size: 12px;
+  }
+  .project-desc {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.5;
+  }
+
+  /* ── Skills ── */
+  .skill-row {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .skill-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dim);
+    width: 70px;
+    flex-shrink: 0;
+    padding-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .skill-bar {
+    width: 120px;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .skill-bar-inner {
+    height: 6px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+  .skill-list {
+    font-size: 13px;
+    color: #aaa;
+    flex: 1;
+  }
+
+  /* ── Interests ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 12px;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 2px;
+    color: var(--dim);
+    transition: all 0.2s;
+  }
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--dim);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="surname" style="font-weight:700; color: var(--accent);">ARKADIUSZ</div>
+  <div class="surname">RUS</div>
+  <div class="meta">
+    Poland · Remote · arek.rus@nixlab.pl · <a href="https://www.linkedin.com/in/arek-rus">linkedin.com/in/arek-rus</a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+  <div class="section-header"><span class="prompt">$</span> cat /etc/about</div>
+  <div class="about">
+    <p>DevOps engineer with 10 years of building and running production infrastructure. Led DevOps at Travis CI. Currently at Yields running infra for an MRM and AI compliance platform.</p>
+    <p>I'm making a move toward AI engineering. Not from a course - just by building stuff myself.</p>
+    <p>I know how to make infrastructure work at scale, I know Linux and Kubernetes inside out, and I'm not afraid of Python, Go, or getting deep into ML tooling. What I don't have yet: years of experience with vLLM internals or CUDA kernels. But I pick things up quickly, and I'd rather work somewhere that builds open-source AI than keep optimizing CI pipelines.</p>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section">
+  <div class="section-header"><span class="prompt">$</span> history | grep work</div>
+
+  <div class="job">
+    <div class="job-top">
+      <div class="job-title">Platform Architect · <span class="job-company">Yields</span></div>
+      <div class="job-date">Sep 2023 – Present</div>
+    </div>
+    <div class="job-desc">Model Risk Management platform for banks and financial institutions - automating model validation, monitoring, and compliance. Cloud infrastructure (GCP, AWS), Kubernetes, CI/CD, GitOps with ArgoCD. Significant focus on security: CVE management, organizing pentests, analyzing and reporting on security findings.</div>
+  </div>
+
+  <div class="job">
+    <div class="job-top">
+      <div class="job-title">Lead DevOps/SRE Engineer · <span class="job-company">Travis CI</span></div>
+      <div class="job-date">Nov 2019 – Sep 2023</div>
+    </div>
+    <div class="job-desc">Led DevOps/SRE for one of the most widely used CI/CD platforms. Large-scale distributed compute infrastructure. Fault tolerance, capacity management, cross-team collaboration on platform reliability.</div>
+  </div>
+
+  <div class="job">
+    <div class="job-top">
+      <div class="job-title">Senior DevOps Engineer · <span class="job-company">Devtactics</span></div>
+      <div class="job-date">Feb 2022 – Present</div>
+    </div>
+    <div class="job-desc">Consulting and hands-on infrastructure work across multiple acquired products - Assembla, MyGet, Filestack, Import.io, TestRail, Qubole, BitTitan and others. Typically brought in to untangle legacy infrastructure, stabilize operations, and bring order to post-acquisition chaos.</div>
+  </div>
+
+  <div class="job">
+    <div class="job-top">
+      <div class="job-title">Senior DevOps Engineer · <span class="job-company">Ten Square Games</span></div>
+      <div class="job-date">Feb 2021 – May 2022</div>
+    </div>
+    <div class="job-desc">Infrastructure for mobile gaming studio (Fishing Clash). High-availability systems under heavy concurrent load.</div>
+  </div>
+
+  <div class="job">
+    <div class="job-top">
+      <div class="job-title">SW Config & Integration Engineer · <span class="job-company">Gigaset</span></div>
+      <div class="job-date">Oct 2018 – Sep 2020</div>
+    </div>
+    <div class="job-desc">Developed Linux distributions with Yocto/Pocky for embedded devices. Build systems and integration pipelines for IoT/telecom products.</div>
+  </div>
+
+  <div class="job">
+    <div class="job-top">
+      <div class="job-title">Sys & Network Admin · <span class="job-company">ALTIMI</span></div>
+      <div class="job-date">Dec 2015 – Oct 2018</div>
+    </div>
+    <div class="job-desc">Linux systems, enterprise networking. Where it all started.</div>
+  </div>
+</div>
+
+<!-- SIDE PROJECTS -->
+<div class="section">
+  <div class="section-header"><span class="prompt">$</span> ls ~/projects/</div>
+
+  <div class="project">
+    <div class="project-title">vulnflow/</div>
+    <div class="project-desc">Building a full vulnerability management platform - automated CVE scanning, fix intelligence tracking, SLA management, report builder. Designed to give security teams a clear picture of what to patch first. On top of that - fine-tuning an LLM to prioritize vulnerabilities automatically. Built a data pipeline from multiple public sources (NVD, EPSS, KEV, GHSA, exploit DBs, Red Hat, Debian, GitHub discussions, Reddit) - hundred thousands of CVEs merged into one dataset. Priority labeling, validated with LLM-assisted review on edge cases. Currently training Qwen 2.5 7B via QLoRA fine-tuning. Goal: integrate into the platform to prioritize findings without relying on heavy, expensive models.</div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">seqquery/</div>
+    <div class="project-desc">Full-stack platform for bacterial DNA sequencing analysis. Bunch of bioinformatic tools orchestrated by Airflow + Kubernetes.</div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">agentic-dev/</div>
+    <div class="project-desc">Advocating and implementing agentic development practices in teams I work with - using AI agents not only as assistants but as autonomous contributors within established SDLC workflows</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section">
+  <div class="section-header"><span class="prompt">$</span> cat /proc/skills</div>
+
+  <div class="skill-row">
+    <div class="skill-label">Strong</div>
+    <div class="skill-bar"><div class="skill-bar-inner"><div class="skill-bar-fill" style="width:100%"></div></div></div>
+    <div class="skill-list">Kubernetes, Docker, Linux, CI/CD, GCP, AWS, Terraform, Helm, Go, Python, Bash</div>
+  </div>
+
+  <div class="skill-row">
+    <div class="skill-label">Learning</div>
+    <div class="skill-bar"><div class="skill-bar-inner"><div class="skill-bar-fill" style="width:45%"></div></div></div>
+    <div class="skill-list">Agentic development workflows - implementing full SDLC for AI agents (Hermes, Claude Code). From PRD through stories and tasks to automated PR → CI/CD → review → merge cycles. Learning by doing: orchestrating sub-agents, managing context, building skills that persist across sessions. Everything related to LLM/ML as hands-on practice, not theory.</div>
+  </div>
+</div>
+
+<!-- INTERESTS -->
+<div class="section">
+  <div class="section-header"><span class="prompt">$</span> cat /dev/interests</div>
+  <div class="tags">
+    <span class="tag">ESP32</span>
+    <span class="tag">Raspberry Pi</span>
+    <span class="tag">NVIDIA Jetson</span>
+    <span class="tag">soldering</span>
+    <span class="tag">MIG welding</span>
+    <span class="tag">backyard homesteading</span>
+    <span class="tag">automated chicken coop 🐔</span>
+  </div>
+</div>
+
+<div class="footer">
+  <span>EOF</span>
+  <span>PID: 31337</span>
+</div>
+
+</body>
+</html>
